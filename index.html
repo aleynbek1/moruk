@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Böyle Devam Edin Moruk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .question-screen {
+            display: none;
+        }
+
+        .question-screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            background-color: #da190b;
+        }
+
+        .final-screen {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .final-screen.active {
+            display: block;
+        }
+
+        .final-screen img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .final-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .final-text {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- İlk Soru -->
+        <div class="question-screen active" id="question1">
+            <h1>İşinizi seviyor musunuz?</h1>
+            <div class="button-container">
+                <button class="btn-yes" onclick="goToQuestion2()">EVET</button>
+                <button class="btn-no" id="noBtn1" onmouseenter="moveButton(this)">HAYIR</button>
+            </div>
+        </div>
+
+        <!-- İkinci Soru -->
+        <div class="question-screen" id="question2">
+            <h1>Zam ister misiniz?</h1>
+            <div class="button-container">
+                <button class="btn-yes" id="yesBtn2" onmouseenter="moveButton(this)">EVET</button>
+                <button class="btn-no" onclick="showFinal()">HAYIR</button>
+            </div>
+        </div>
+
+        <!-- Final Ekran -->
+        <div class="final-screen" id="finalScreen">
+            <img src="photo.jpg" alt="Fotoğraf" id="finalImage">
+            <div class="final-text">Böyle devam edin moruk!</div>
+        </div>
+    </div>
+
+    <script>
+        // Butonları hareket ettir
+        function moveButton(button) {
+            const randomX = Math.random() * 300 - 150;
+            const randomY = Math.random() * 300 - 150;
+            
+            button.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            button.style.position = 'relative';
+        }
+
+        // İkinci soruya git
+        function goToQuestion2() {
+            document.getElementById('question1').classList.remove('active');
+            document.getElementById('question2').classList.add('active');
+        }
+
+        // Final ekranı göster
+        function showFinal() {
+            document.getElementById('question2').classList.remove('active');
+            document.getElementById('finalScreen').classList.add('active');
+        }
+    </script>
+</body>
+</html>
